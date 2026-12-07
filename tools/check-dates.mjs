@@ -42,6 +42,18 @@ const BANNED = [
     why: 'Art. 4 no longer requires guaranteeing a level for any individual.' },
   { re: /medical devices?[^.<]{0,60}(?:leave|leaving|removed from|out of) the AI Act/i,
     why: 'Only the Machinery Regulation moved to Annex I Section B. MDR/IVDR stayed in Section A.' },
+  // 2 December 2026 passed. Art. 50(2) marking for systems already on the market, and the
+  // new Art. 5 prohibitions, now apply. It must read as live, never as a coming date.
+  { re: /\b(?:until|by|before|ahead of|prior to)\s+(?:<[^>]+>\s*)*2\s*(?:December|Dec\.?)\s*,?\s*2026\b/i,
+    why: '2 December 2026 has passed. Machine-readable marking and the new Art. 5 prohibitions are live.' },
+  { re: /\bone near date\b/i,
+    why: 'Stale. 2 December 2026 has passed, so there is no near date left in 2026.' },
+  { re: /<span class="lv">\s*2\s*(?:December|Dec\.?)\s*2026\s*<\/span>/i,
+    why: 'A timeline label reading "2 Dec 2026" implies it is still coming. It is live: use "Live now".' },
+  { re: /<td class="pill">\s*2\s*(?:December|Dec\.?)\s*2026\s*<\/td>/i,
+    why: 'A table cell reading "2 Dec 2026" implies it is still coming. Use "Live since 2 Dec 2026".' },
+  { re: /2\s*(?:December|Dec\.?)\s*2026[^.<]{0,60}\b(?:grace period ends|will apply|will start|upcoming|coming up)\b/i,
+    why: '2 December 2026 has passed. Write it in the past or present tense.' },
 ];
 
 // Dates that should still be findable somewhere, so a bad find-and-replace is caught.
